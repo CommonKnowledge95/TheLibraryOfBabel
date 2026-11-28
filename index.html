@@ -3,282 +3,357 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Library Of Babel</title>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
 <style>
-* { box-sizing: border-box; }
+* { box-sizing:border-box }
 
 :root {
-  --ink: #171717;
-  --paper: #fff;
-  --wood: #997044;
-  --wood-dark: #654526;
+  --black:#111;
+  --white:#fff;
+  --grey:#777;
+  --light:#ddd;
 }
 
 body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: "Courier New", monospace;
-  font-size: 13px;
+  margin:0;
+  background:white;
+  color:var(--black);
+  font-family:"Courier New",monospace;
+  font-size:13px;
 }
 
 button {
-  font: inherit;
-  color: inherit;
-  background: white;
-  border: 1px solid var(--ink);
-  padding: 7px 12px;
-  cursor: pointer;
+  font:inherit;
+  background:white;
+  border:1px solid black;
+  padding:7px 11px;
+  cursor:pointer;
 }
 
 button:hover {
-  background: var(--ink);
-  color: white;
+  background:black;
+  color:white;
 }
 
 header {
-  padding: 15px 22px;
-  border-bottom: 1px solid var(--ink);
-  display: flex;
-  justify-content: space-between;
+  height:43px;
+  border-bottom:1px solid black;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 18px;
+  letter-spacing:1px;
 }
 
-#status {
-  font-size: 11px;
-}
+#status { font-size:10px }
 
 main {
-  width: min(1050px, 96%);
-  margin: 35px auto;
+  max-width:950px;
+  margin:35px auto;
+  padding:0 15px;
 }
 
-#shelf {
-  width: min(760px, 100%);
-  margin: 30px auto;
-  padding: 12px;
-  background: #fff;
-}
-
-/* PIXEL WOODEN BOOKSHELF */
+/* BOOKSHELF */
 
 .shelf-frame {
-  border: 9px solid var(--wood-dark);
-  background: var(--wood);
-  box-shadow:
-    inset 5px 0 #b58c5d,
-    inset -5px 0 #714c2c;
-  padding: 10px;
+  max-width:760px;
+  margin:35px auto;
+  padding:9px;
+  border:3px solid black;
+  background:white;
 }
 
 .shelf-row {
-  height: 160px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 5px;
-  padding: 0 8px 0;
-  border-bottom: 12px solid #76502f;
-  box-shadow: 0 5px #b58c5d;
-  margin-bottom: 9px;
-  position: relative;
+  height:155px;
+  display:flex;
+  align-items:flex-end;
+  padding:0 7px;
+  border-bottom:8px solid black;
+  margin-bottom:10px;
 }
 
-.shelf-row:last-child {
-  margin-bottom: 0;
-}
+.shelf-row:last-child { margin-bottom:0 }
 
 .books {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 4px;
-  width: 100%;
-  height: 100%;
+  display:flex;
+  width:100%;
+  height:100%;
+  align-items:flex-end;
+  justify-content:center;
+  gap:4px;
 }
 
 .book {
-  border: 2px solid #29221b;
-  border-bottom: 0;
-  width: 34px;
-  min-width: 20px;
-  height: var(--height, 110px);
-  background: var(--book-color, #704c46);
-  cursor: pointer;
-  position: relative;
-  box-shadow: inset 4px 0 rgba(255,255,255,.16);
-  transition: transform .12s;
-  padding: 0;
-  overflow: hidden;
+  position:relative;
+  flex-shrink:0;
+  width:34px;
+  height:var(--height);
+  border:2px solid black;
+  border-bottom:0;
+  padding:0;
+  background:white;
+  color:black;
+  overflow:hidden;
+  box-shadow:inset 4px 0 #ddd;
+  transition:transform .12s;
 }
 
 .book:hover {
-  transform: translateY(-9px);
+  transform:translateY(-8px);
+  background:#eee;
+  color:black;
 }
 
-.book::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 5px;
-  width: 2px;
-  background: rgba(255,255,255,.22);
-}
-
-.book::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 7px;
-  height: 2px;
-  background: rgba(0,0,0,.2);
-}
+.book:nth-child(3n) { width:28px }
+.book:nth-child(4n) { width:39px }
 
 .book-name {
-  writing-mode: vertical-rl;
-  position: absolute;
-  top: 13px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: white;
-  font-size: 8px;
-  font-weight: bold;
-  max-height: calc(100% - 17px);
-  overflow: hidden;
-  white-space: nowrap;
-  text-shadow: 1px 1px #333;
-}
-
-.book:nth-child(3n) { width: 29px; }
-.book:nth-child(4n) { width: 39px; }
-
-.book:focus-visible {
-  outline: 3px dashed black;
-  outline-offset: 3px;
+  position:absolute;
+  left:50%;
+  top:12px;
+  transform:translateX(-50%);
+  writing-mode:vertical-rl;
+  white-space:nowrap;
+  font-size:8px;
+  font-weight:bold;
+  max-height:calc(100% - 15px);
+  overflow:hidden;
 }
 
 #empty {
-  text-align: center;
-  padding: 60px 10px;
-  line-height: 2;
+  padding:60px 10px;
+  text-align:center;
 }
 
-/* READER */
+/* INDIVIDUAL READER */
 
 #reader {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  background: white;
-  overflow-y: auto;
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:white;
+  overflow:auto;
 }
 
-.reader-inner {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 22px;
+.reader-bar {
+  height:44px;
+  border-bottom:1px solid black;
+  padding:0 17px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  background:white;
+  z-index:2;
 }
 
-.reader-nav {
-  border-bottom: 1px solid black;
-  padding-bottom: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+#reader-name {
+  font-size:11px;
+  letter-spacing:1px;
 }
 
-#reader-title {
-  font-family: "Courier New", monospace;
-  font-size: 24px;
-  margin-top: 65px;
-  font-weight: normal;
+.reader-body {
+  max-width:900px;
+  margin:auto;
+  padding:35px 22px 70px;
 }
 
-#reader-author {
-  color: #777;
-  margin-bottom: 40px;
+/* BOOK COVER */
+
+#cover {
+  max-width:650px;
+  min-height:270px;
+  margin:20px auto 50px;
+  border:1px solid black;
+  position:relative;
+  padding:35px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
 }
 
-#content {
-  font-family: "Courier New", monospace;
-  font-size: 14px;
-  line-height: 1.9;
-  overflow-wrap: anywhere;
+#cover-image {
+  max-width:100%;
+  max-height:220px;
+  object-fit:contain;
+  margin-bottom:25px;
 }
 
-#content h1, #content h2, #content h3 {
-  font-family: inherit;
-  font-weight: normal;
-  margin-top: 35px;
+#cover-title {
+  font-size:26px;
+  font-weight:normal;
+  line-height:1.5;
 }
 
-#content h1 { font-size: 22px; }
-#content h2 { font-size: 18px; }
-#content h3 { font-size: 15px; }
-
-#content a {
-  color: black;
-  text-decoration: underline;
+#cover-author {
+  margin-top:14px;
+  color:#777;
 }
 
-#content pre {
-  padding: 12px;
-  border: 1px solid #aaa;
-  overflow-x: auto;
+#cover-description {
+  margin-top:20px;
+  max-width:450px;
+  line-height:1.7;
 }
 
-#content blockquote {
-  margin-left: 12px;
-  padding-left: 15px;
-  border-left: 2px solid #888;
-  color: #555;
+/* BOOK DECORATIONS */
+
+.decoration {
+  display:block;
+  max-width:100%;
+  height:auto;
+  margin:35px auto;
+  object-fit:contain;
 }
 
-#content img {
-  max-width: 100%;
+.decoration-caption {
+  text-align:center;
+  font-size:10px;
+  color:#777;
+  margin-top:-25px;
+  margin-bottom:35px;
 }
 
-#content table {
-  border-collapse: collapse;
+/* READING PAGE */
+
+#page {
+  max-width:650px;
+  min-height:450px;
+  margin:0 auto;
+  padding:40px 35px;
+  border:1px solid #ccc;
 }
 
-#content td, #content th {
-  border: 1px solid black;
-  padding: 7px;
+#markdown {
+  font-size:14px;
+  line-height:1.95;
+  overflow-wrap:anywhere;
 }
 
-#content hr {
-  border: 0;
-  border-top: 1px solid black;
-  margin: 30px 0;
+#markdown h1,
+#markdown h2,
+#markdown h3,
+#markdown h4 {
+  font-weight:normal;
+  line-height:1.5;
+  margin-top:38px;
 }
 
-.reader-footer {
-  border-top: 1px solid black;
-  margin-top: 65px;
-  padding: 15px 0;
-  color: #777;
-  font-size: 11px;
+#markdown h1 { font-size:23px }
+#markdown h2 { font-size:19px }
+#markdown h3 { font-size:16px }
+
+#markdown p { margin:20px 0 }
+
+#markdown img {
+  display:block;
+  max-width:100%;
+  height:auto;
+  margin:30px auto;
 }
 
-@media(max-width: 550px) {
-  .shelf-row {
-    height: 125px;
-    gap: 2px;
-    padding-left: 2px;
-    padding-right: 2px;
-  }
+#markdown blockquote {
+  border-left:1px solid black;
+  margin:25px 0;
+  padding-left:20px;
+  color:#555;
+}
 
-  .book { width: 24px; }
-  .book:nth-child(3n) { width: 20px; }
-  .book:nth-child(4n) { width: 27px; }
+#markdown pre {
+  border:1px solid #aaa;
+  padding:15px;
+  overflow:auto;
+}
 
-  .shelf-frame { padding: 5px; }
-  #reader-title { margin-top: 40px; }
+#markdown a {
+  color:black;
+  text-decoration:underline;
+}
+
+#markdown table {
+  border-collapse:collapse;
+  max-width:100%;
+}
+
+#markdown th,
+#markdown td {
+  border:1px solid black;
+  padding:8px;
+}
+
+#markdown hr {
+  border:0;
+  border-top:1px solid black;
+  margin:40px 0;
+}
+
+/* ATTACHMENTS */
+
+#materials {
+  max-width:650px;
+  margin:45px auto;
+  border-top:1px solid black;
+  padding-top:20px;
+}
+
+#materials h3 {
+  font-size:12px;
+  font-weight:normal;
+}
+
+.material {
+  display:block;
+  color:black;
+  margin:15px 0;
+}
+
+.reader-end {
+  max-width:650px;
+  margin:55px auto 0;
+  border-top:1px solid black;
+  padding:20px 0;
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+}
+
+#reader[data-layout="wide"] #page {
+  max-width:850px;
+}
+
+#reader[data-layout="narrow"] #page {
+  max-width:480px;
+}
+
+#reader[data-layout="borderless"] #page {
+  border:0;
+  padding:40px 5px;
+}
+
+#reader[data-layout="double"] #page {
+  max-width:850px;
+  columns:2;
+  column-gap:55px;
+}
+
+@media(max-width:550px) {
+  .shelf-row { height:120px; padding:0 2px }
+  .books { gap:2px }
+  .book { width:23px }
+  .book:nth-child(3n) { width:20px }
+  .book:nth-child(4n) { width:27px }
+  .reader-body { padding:20px 12px 50px }
+  #cover { padding:20px }
+  #page { padding:22px 17px !important }
+  #cover-title { font-size:21px }
 }
 </style>
 </head>
@@ -286,200 +361,199 @@ main {
 <body>
 
 <header>
-  <span>THE LIBRARY</span>
+  <span>THE LIBRARY OF BABEL</span>
   <span id="status">CATALOGUE</span>
 </header>
 
 <main>
-  <div id="shelf">
-    <div class="shelf-frame" id="shelf-frame"></div>
-  </div>
-  <div id="empty" hidden>
-    THE SHELVES ARE EMPTY.
-  </div>
+  <div class="shelf-frame" id="shelves"></div>
+  <div id="empty" hidden>THE SHELVES ARE EMPTY.</div>
 </main>
 
-<section id="reader">
-  <div class="reader-inner">
-    <div class="reader-nav">
-      <span>THE LIBRARY / READING ROOM</span>
-      <button onclick="closeBook()">[ CLOSE ]</button>
+<section id="reader" data-layout="normal">
+
+  <div class="reader-bar">
+    <span id="reader-name">THE LIBRARY / READING ROOM</span>
+    <button onclick="closeReader()">[ CLOSE ]</button>
+  </div>
+
+  <div class="reader-body">
+
+    <section id="cover">
+      <img id="cover-image" hidden alt="">
+      <div id="cover-title"></div>
+      <div id="cover-author"></div>
+      <div id="cover-description"></div>
+    </section>
+
+    <div id="top-art"></div>
+
+    <article id="page">
+      <div id="markdown"></div>
+    </article>
+
+    <div id="bottom-art"></div>
+
+    <section id="materials" hidden>
+      <h3>ENCLOSED MATERIALS</h3>
+      <div id="material-list"></div>
+    </section>
+
+    <div class="reader-end">
+      <span>END OF VOLUME</span>
+      <button onclick="closeReader()">[ BACK TO SHELVES ]</button>
     </div>
 
-    <h1 id="reader-title"></h1>
-    <div id="reader-author"></div>
-    <article id="content"></article>
-
-    <div class="reader-footer">
-      END OF DOCUMENT.
-      <br><br>
-      <button onclick="closeBook()">[ RETURN TO SHELVES ]</button>
-    </div>
   </div>
 </section>
 
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
 <script>
+const $ = id => document.getElementById(id);
+
 const colors = [
-  "#704c46",
-  "#354c3e",
-  "#394b65",
-  "#917143",
-  "#66516e",
-  "#76543a",
-  "#555555",
-  "#a04d42",
-  "#414c4c",
-  "#9a805a"
+  "#fff", "#eee", "#ddd", "#f8f8f8",
+  "#e5e5e5", "#fafafa"
 ];
 
-let books = [];
+let catalogue = [];
+let activeBook = null;
+
+async function getJSON(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw Error("Unable to load " + path);
+  return response.json();
+}
 
 async function loadLibrary() {
-  const status = document.getElementById("status");
-
   try {
-    const response = await fetch("./books.json");
-
-    if (!response.ok) throw new Error("Catalogue unavailable");
-
-    books = await response.json();
-
+    catalogue = await getJSON("./books.json");
     drawShelves();
-    status.textContent = books.length + " BOOKS";
-  } catch (error) {
-    status.textContent = "CATALOGUE ERROR";
-    document.getElementById("empty").hidden = false;
-    document.getElementById("empty").textContent =
-      "COULD NOT LOAD BOOKS.JSON";
+    $("status").textContent = catalogue.length + " VOLUMES";
+  } catch(error) {
+    $("status").textContent = "CATALOGUE ERROR";
+    $("empty").hidden = false;
+    $("empty").textContent = "CATALOGUE COULD NOT BE FOUND.";
   }
 }
 
 function drawShelves() {
-  const frame = document.getElementById("shelf-frame");
-  const empty = document.getElementById("empty");
+  const shelves = $("shelves");
+  shelves.replaceChildren();
 
-  frame.innerHTML = "";
+  $("empty").hidden = catalogue.length !== 0;
+  shelves.hidden = catalogue.length === 0;
 
-  if (!books.length) {
-    document.getElementById("shelf").hidden = true;
-    empty.hidden = false;
-    return;
-  }
+  const perRow = 12;
 
-  document.getElementById("shelf").hidden = false;
-  empty.hidden = true;
-
-  const booksPerShelf = 12;
-
-  for (let i = 0; i < books.length; i += booksPerShelf) {
+  for(let i = 0; i < catalogue.length; i += perRow) {
     const row = document.createElement("div");
     row.className = "shelf-row";
 
-    const group = books.slice(i, i + booksPerShelf);
-    const container = document.createElement("div");
-    container.className = "books";
+    const books = document.createElement("div");
+    books.className = "books";
 
-    group.forEach((book, index) => {
-      const button = document.createElement("button");
-      button.className = "book";
-
-      const colorIndex =
-        (book.colorIndex ?? (i + index)) % colors.length;
-
-      button.style.setProperty("--book-color", colors[colorIndex]);
-      button.style.setProperty(
+    catalogue.slice(i, i + perRow).forEach((book, index) => {
+      const item = document.createElement("button");
+      item.className = "book";
+      item.style.setProperty(
         "--height",
         (75 + ((i + index) * 17 % 55)) + "px"
       );
 
-      button.title = book.title;
+      const label = document.createElement("span");
+      label.className = "book-name";
+      label.textContent = book.title;
 
-      const name = document.createElement("span");
-      name.className = "book-name";
-      name.textContent = book.title;
+      item.title = book.title;
+      item.appendChild(label);
+      item.addEventListener("click", () => openBook(book));
 
-      button.appendChild(name);
-      button.addEventListener("click", () => openBook(book));
-
-      container.appendChild(button);
+      books.appendChild(item);
     });
 
-    row.appendChild(container);
-    frame.appendChild(row);
+    row.appendChild(books);
+    shelves.appendChild(row);
   }
 }
 
-async function openBook(book) {
-  const title = document.getElementById("reader-title");
-  const author = document.getElementById("reader-author");
-  const content = document.getElementById("content");
+function resolveFile(path, base = document.baseURI) {
+  const url = new URL(path, base);
 
-  title.textContent = book.title;
-  author.textContent = book.author || "UNKNOWN AUTHOR";
-  content.textContent = "OPENING DOCUMENT...";
-
-  document.getElementById("reader").style.display = "block";
-  document.body.style.overflow = "hidden";
-
-  try {
-    const response = await fetch("./" + book.file);
-
-    if (!response.ok) throw new Error("File not found");
-
-    const markdown = await response.text();
-
-    // Parse Markdown and sanitize generated HTML.
-    const rawHTML = marked.parse(markdown);
-    content.innerHTML = sanitize(rawHTML);
-
-  } catch (error) {
-    content.textContent =
-      "THIS BOOK COULD NOT BE FOUND.\n\nCHECK ITS FILE PATH IN BOOKS.JSON.";
+  if(!["https:", "http:"].includes(url.protocol)) {
+    throw Error("Unsupported file URL");
   }
+
+  return url.href;
 }
 
-function sanitize(html) {
+function addArt(items, container, baseURL) {
+  container.replaceChildren();
+
+  (items || []).forEach(item => {
+    const src = resolveFile(item.src, baseURL);
+
+    const img = document.createElement("img");
+    img.className = "decoration";
+    img.src = src;
+    img.alt = item.alt || "";
+    img.style.width = item.width || "auto";
+    container.appendChild(img);
+
+    if(item.caption) {
+      const caption = document.createElement("div");
+      caption.className = "decoration-caption";
+      caption.textContent = item.caption;
+      container.appendChild(caption);
+    }
+  });
+}
+
+const allowedTags = new Set([
+  "P","H1","H2","H3","H4","H5","H6",
+  "UL","OL","LI","BLOCKQUOTE","PRE","CODE",
+  "EM","STRONG","DEL","HR","BR","A","IMG",
+  "TABLE","THEAD","TBODY","TR","TH","TD"
+]);
+
+function safeMarkdown(html, baseURL) {
   const doc = new DOMParser().parseFromString(html, "text/html");
-
-  const allowed = [
-    "P", "H1", "H2", "H3", "H4", "H5", "H6",
-    "UL", "OL", "LI", "BLOCKQUOTE", "PRE", "CODE",
-    "EM", "STRONG", "DEL", "HR", "BR", "A",
-    "TABLE", "THEAD", "TBODY", "TR", "TH", "TD",
-    "IMG"
-  ];
 
   function clean(parent) {
     [...parent.children].forEach(el => {
-      if (!allowed.includes(el.tagName)) {
+      if(!allowedTags.has(el.tagName)) {
         el.replaceWith(...el.childNodes);
         return;
       }
 
       [...el.attributes].forEach(attr => {
-        const key = attr.name.toLowerCase();
-        const value = attr.value.trim();
-
-        if (key.startsWith("on") || key === "style" ||
-            key === "srcdoc") {
+        if(attr.name.toLowerCase().startsWith("on") ||
+           ["style","srcdoc"].includes(attr.name.toLowerCase())) {
           el.removeAttribute(attr.name);
         }
       });
 
-      if (el.tagName === "A") {
-        const url = el.getAttribute("href") || "";
-        if (!/^(https?:|mailto:|#|\/|\.\/|\.\.\/)/i.test(url)) {
+      if(el.tagName === "A") {
+        const href = el.getAttribute("href") || "";
+        try {
+          const url = new URL(href, baseURL);
+          if(!["https:","http:"].includes(url.protocol)) {
+            el.removeAttribute("href");
+          } else {
+            el.href = url.href;
+            el.rel = "noopener noreferrer";
+          }
+        } catch {
           el.removeAttribute("href");
         }
-        el.setAttribute("rel", "noopener noreferrer");
       }
 
-      if (el.tagName === "IMG") {
-        const src = el.getAttribute("src") || "";
-        if (!/^(https?:|\/|\.\/|\.\.\/)/i.test(src)) {
-          el.removeAttribute("src");
+      if(el.tagName === "IMG") {
+        try {
+          el.src = resolveFile(el.getAttribute("src") || "", baseURL);
+          el.loading = "lazy";
+        } catch {
+          el.remove();
+          return;
         }
       }
 
@@ -491,13 +565,81 @@ function sanitize(html) {
   return doc.body.innerHTML;
 }
 
-function closeBook() {
-  document.getElementById("reader").style.display = "none";
+async function openBook(book) {
+  activeBook = book;
+
+  $("reader").style.display = "block";
+  document.body.style.overflow = "hidden";
+  window.scrollTo(0,0);
+
+  $("reader").dataset.layout = book.layout || "normal";
+  $("reader-name").textContent =
+    "THE LIBRARY / " + (book.section || "READING ROOM");
+
+  $("cover-title").textContent = book.title;
+  $("cover-author").textContent = book.author || "UNKNOWN AUTHOR";
+  $("cover-description").textContent = book.description || "";
+
+  const cover = $("cover-image");
+
+  if(book.cover) {
+    cover.src = resolveFile(book.cover);
+    cover.hidden = false;
+  } else {
+    cover.removeAttribute("src");
+    cover.hidden = true;
+  }
+
+  $("markdown").textContent = "OPENING MANUSCRIPT...";
+
+  try {
+    addArt(book.decorations, $("top-art"), document.baseURI);
+    addArt(book.bottomDecorations, $("bottom-art"), document.baseURI);
+
+    const fileURL = resolveFile(book.file);
+    const response = await fetch(fileURL);
+
+    if(!response.ok) throw Error("Missing manuscript");
+
+    const markdown = await response.text();
+
+    $("markdown").innerHTML = safeMarkdown(
+      marked.parse(markdown),
+      fileURL
+    );
+
+  } catch(error) {
+    $("markdown").textContent =
+      "THE MANUSCRIPT COULD NOT BE OPENED.\n\n" + error.message;
+  }
+
+  const materials = $("materials");
+  const list = $("material-list");
+  list.replaceChildren();
+
+  const files = book.attachments || [];
+  materials.hidden = files.length === 0;
+
+  files.forEach(file => {
+    try {
+      const link = document.createElement("a");
+      link.className = "material";
+      link.href = resolveFile(file.file);
+      link.textContent = "[ " + file.name + " ]";
+      link.download = "";
+      list.appendChild(link);
+    } catch {}
+  });
+}
+
+function closeReader() {
+  $("reader").style.display = "none";
   document.body.style.overflow = "";
+  activeBook = null;
 }
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeBook();
+  if(event.key === "Escape") closeReader();
 });
 
 loadLibrary();
