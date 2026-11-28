@@ -3,7 +3,48 @@
   {
     "title": "The Garden",
     "author": "Unknown",
-    "file": "books/the-garden.md",
-    "colorIndex": 0
+    "description": "A manuscript concerning forgotten gardens.",
+    "file": "books/garden.md",
+    "section": "VOLUME 001",
+    "layout": "normal",
+
+    "cover": "images/garden-cover.png",
+
+    "decorations": [
+      {
+        "src": "images/flower.png",
+        "alt": "Botanical illustration",
+        "width": "110px",
+        "caption": "FIGURE I"
+      }
+    ],
+
+    "bottomDecorations": [
+      {
+        "src": "images/border.png",
+        "alt": "Decorative border",
+        "width": "100%"
+      }
+    ],
+
+    "attachments": [
+      {
+        "name": "Garden Notes.pdf",
+        "file": "files/garden-notes.pdf"
+      }
+    ]
+  },
+
+  {
+    "title": "Forgotten Letters",
+    "author": "Anonymous",
+    "description": "A collection of letters.",
+    "file": "books/letters.md",
+    "section": "CORRESPONDENCE",
+    "layout": "narrow",
+    "cover": "",
+    "decorations": [],
+    "bottomDecorations": [],
+    "attachments": []
   }
 ]
